@@ -1,0 +1,326 @@
+/* Base usada por todos os modais do sistema */
+
+.modal-clinica .modal-dialog {
+    max-width: 700px;
+}
+
+.modal-clinica .modal-content {
+    overflow: hidden;
+
+    background-color: var(--cor-branco);
+
+    border: none;
+    border-radius: 18px;
+
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.18);
+}
+
+
+/* Cabeçalho */
+
+.modal-clinica .modal-header {
+    padding: 22px 26px;
+
+    background-color: #f7fbfd;
+
+    border-bottom: 1px solid #e4edf3;
+}
+
+.modal-clinica .modal-title {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    margin: 0;
+
+    font-size: 1.25rem;
+    font-weight: 700;
+
+    color: var(--cor-saude);
+}
+
+.modal-clinica .btn-close {
+    box-shadow: none;
+}
+
+
+/* Conteúdo */
+
+.modal-clinica .modal-body {
+    padding: 22px 26px;
+
+    color: #1f2937;
+}
+
+.modal-clinica .modal-body p {
+    margin-bottom: 10px;
+
+    font-size: 0.95rem;
+    line-height: 1.5;
+
+    color: #66727d;
+}
+
+
+/* Rodapé */
+
+.modal-clinica .modal-footer {
+    display: flex;
+
+    gap: 8px;
+
+    padding: 16px 26px 22px;
+
+    border-top: 1px solid #e4edf3;
+}
+
+.modal-clinica .modal-footer .btn {
+    padding: 10px 18px;
+
+    border-radius: 9px;
+
+    font-size: 0.95rem;
+    font-weight: 600;
+
+    transition: 0.2s ease;
+}
+
+.modal-clinica .modal-footer .btn:hover {
+    transform: translateY(-1px);
+}
+
+
+/* Botão secundário */
+
+.modal-clinica .btn-secondary {
+    background-color: var(--cor-branco);
+    color: #66727d;
+
+    border: 1px solid #d6e1e9;
+}
+
+.modal-clinica .btn-secondary:hover {
+    background-color: #f7fbfd;
+    color: #1f2937;
+
+    border-color: #c8d5de;
+}
+
+
+/* Modal de confirmação */
+
+.modal-confirmacao .modal-title {
+    color: var(--cor-saude);
+}
+
+.modal-confirmacao .modal-title i {
+    color: #2fa86f;
+}
+
+.modal-confirmacao .modal-footer .btn-primary {
+    background-color: var(--cor-saude);
+
+    border-color: var(--cor-saude);
+}
+
+.modal-confirmacao .modal-footer .btn-primary:hover {
+    background-color: var(--cor-prioridade);
+
+    border-color: var(--cor-prioridade);
+}
+
+
+/* Informações do agendamento confirmado */
+
+.modal-agendamento__subtitulo {
+    margin-top: 6px;
+    margin-bottom: 0;
+
+    font-size: 0.95rem;
+
+    color: #66727d;
+}
+
+.modal-agendamento__dados {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+
+    gap: 20px;
+
+    margin-bottom: 18px;
+}
+
+.modal-agendamento__dados span,
+.modal-agendamento__codigo span {
+    display: block;
+
+    margin-bottom: 4px;
+
+    font-size: 0.8rem;
+    font-weight: 600;
+
+    color: #7a8793;
+
+    text-transform: uppercase;
+}
+
+.modal-agendamento__dados strong {
+    font-size: 1rem;
+
+    color: #1f2937;
+}
+
+.modal-agendamento__codigo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 24px;
+
+    padding: 16px 18px;
+
+    background-color: #eef6fb;
+
+    border-radius: 12px;
+}
+
+.modal-agendamento__codigo strong {
+    font-size: 1.45rem;
+
+    color: var(--cor-saude);
+
+    letter-spacing: 1px;
+}
+
+.modal-agendamento__codigo p {
+    max-width: 330px;
+    margin: 0;
+
+    font-size: 0.9rem;
+    line-height: 1.4;
+
+    color: #66727d;
+
+    text-align: right;
+}
+
+
+/* Modal de reagendamento */
+
+.modal-reagendamento .modal-title {
+    color: var(--cor-saude);
+}
+
+.modal-reagendamento .btn-primary {
+    background-color: var(--cor-saude);
+
+    border-color: var(--cor-saude);
+}
+
+.modal-reagendamento .btn-primary:hover:not(:disabled) {
+    background-color: var(--cor-prioridade);
+
+    border-color: var(--cor-prioridade);
+}
+
+.modal-reagendamento .btn-primary:disabled {
+    background-color: #dce3e8;
+    color: #8b949e;
+
+    border-color: #dce3e8;
+
+    cursor: not-allowed;
+}
+
+.reagendamento__horarios {
+    margin-top: 18px;
+}
+
+.reagendamento__horarios > p {
+    margin-bottom: 10px;
+}
+
+.reagendamento__horarios .horarios-disponiveis {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 8px;
+}
+
+
+/* Modal de cancelamento */
+
+.modal-cancelamento .modal-title {
+    color: #c94b4b;
+}
+
+.modal-cancelamento .modal-title i {
+    color: #c94b4b;
+}
+
+.modal-cancelamento .btn-danger {
+    background-color: #c94b4b;
+
+    border-color: #c94b4b;
+}
+
+.modal-cancelamento .btn-danger:hover {
+    background-color: #b53f3f;
+
+    border-color: #b53f3f;
+}
+
+
+/* Modal de agendamento já existente */
+
+.modal-agendamento-existente .modal-title {
+    color: var(--cor-saude);
+}
+
+.modal-agendamento-existente .btn-primary {
+    background-color: var(--cor-saude);
+
+    border-color: var(--cor-saude);
+}
+
+.modal-agendamento-existente .btn-primary:hover {
+    background-color: var(--cor-prioridade);
+
+    border-color: var(--cor-prioridade);
+}
+
+
+/* Responsividade */
+
+@media (max-width: 600px) {
+    .modal-clinica .modal-dialog {
+        margin: 16px;
+    }
+
+    .modal-clinica .modal-header,
+    .modal-clinica .modal-body {
+        padding: 20px;
+    }
+
+    .modal-clinica .modal-footer {
+        padding: 14px 20px 20px;
+    }
+
+    .modal-agendamento__dados {
+        grid-template-columns: 1fr;
+
+        gap: 12px;
+    }
+
+    .modal-agendamento__codigo {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .modal-agendamento__codigo p {
+        max-width: none;
+
+        text-align: left;
+    }
+}

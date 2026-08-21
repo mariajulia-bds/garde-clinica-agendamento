@@ -1,0 +1,12 @@
+.rodape {
+    width: 100%;
+    padding: 24px 40px;
+
+    background-color: var(--cor-superficie);
+    border-top: 1px solid var(--cor-borda);
+
+    text-align: center;
+
+    color: #fff;
+    font-size: 0.9rem;
+}

@@ -1,0 +1,33 @@
+.cabecalho {
+    width: 100%;
+    padding: 20px 40px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    background-color: var(--cor-superficie);
+    border-bottom: 1px solid var(--cor-borda);
+}
+
+.cabecalho__marca {
+    font-size: 1.4rem;
+    font-weight: bold;
+    color: var(--cor-branco);
+}
+
+.cabecalho__menu {
+    display: flex;
+    gap: 24px;
+}
+
+.cabecalho__link {
+    color: var(--cor-texto-suave);
+    text-decoration: none;
+
+    transition: color 0.2s ease;
+}
+
+.cabecalho__link:hover {
+    color: var(--cor-destaque);
+}

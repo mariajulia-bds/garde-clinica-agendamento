@@ -1,0 +1,126 @@
+/* index.css */
+
+.apresentacao__conteudo {
+    width: min(1000px, 90%);
+    margin: 0 auto;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    text-align: center;
+}
+
+
+/* Título principal */
+
+.titulo-saude {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    width: fit-content;
+    margin: 0 auto 40px;
+
+    line-height: 0.9;
+}
+
+.titulo-saude__sua {
+    font-size: 3rem;
+    font-weight: 600;
+
+    color: var(--cor-saude);
+}
+
+.titulo-saude__linha {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+
+    gap: 12px;
+}
+
+.titulo-saude__linha strong {
+    font-size: 5rem;
+    font-weight: 700;
+
+    color: var(--cor-saude);
+}
+
+.titulo-saude__linha small {
+    font-size: 2.5rem;
+    font-weight: 500;
+
+    color: var(--cor-complemento);
+}
+
+.titulo-saude__prioridade {
+    font-size: 5rem;
+    font-weight: 700;
+
+    color: var(--cor-prioridade);
+}
+
+
+/* Nome da clínica */
+
+.apresentacao__subtitulo {
+    margin-bottom: 30px;
+
+    font-size: 2rem;
+    font-weight: 600;
+
+    color: var(--cor-prioridade);
+}
+
+
+/* Textos */
+
+.apresentacao__texto {
+    max-width: 850px;
+    margin-bottom: 24px;
+
+    font-size: 1.1rem;
+    line-height: 1.6;
+
+    color: var(--cor-texto);
+}
+
+
+/* Botão */
+
+.botao-agendar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 10px;
+
+    margin-top: 15px;
+    padding: 14px 28px;
+
+    background-color: var(--cor-saude);
+    color: var(--cor-branco);
+
+    border: none;
+    border-radius: 10px;
+
+    font-size: 1rem;
+    font-weight: 600;
+    text-decoration: none;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.botao-agendar:hover {
+    background-color: var(--cor-prioridade);
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+}

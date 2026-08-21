@@ -1,0 +1,455 @@
+.agendamento {
+    flex: 1;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+
+    background-color: #f7fbfd;
+}
+
+.agendamento__conteudo {
+    width: min(820px, 92%);
+    margin: 0 auto;
+}
+
+.agendamento__formulario {
+    width: 100%;
+
+    padding: 28px 36px;
+
+    background-color: var(--cor-branco);
+
+    border: 1px solid #e4edf3;
+    border-radius: 18px;
+
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.06);
+}
+
+.agendamento__formulario h1 {
+    margin-bottom: 8px;
+
+    font-size: 2rem;
+    line-height: 1.2;
+
+    color: var(--cor-saude);
+}
+
+.agendamento__formulario > p {
+    margin-bottom: 18px;
+
+    font-size: 0.95rem;
+    line-height: 1.4;
+
+    color: #66727d;
+}
+
+
+/* Formulário */
+
+.formulario-agendamento {
+    display: flex;
+    flex-direction: column;
+
+    gap: 14px;
+}
+
+.formulario-agendamento__campo {
+    display: flex;
+    flex-direction: column;
+
+    gap: 6px;
+}
+
+.formulario-agendamento__campo label {
+    font-size: 0.95rem;
+    font-weight: 600;
+
+    color: #1f2937;
+}
+
+.formulario-agendamento__campo input {
+    width: 100%;
+
+    padding: 11px 14px;
+
+    border: 1px solid #d6e1e9;
+    border-radius: 9px;
+
+    background-color: var(--cor-branco);
+    color: var(--cor-texto);
+
+    font-size: 1rem;
+
+    outline: none;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.formulario-agendamento__campo input:focus {
+    border-color: var(--cor-saude);
+
+    box-shadow: 0 0 0 3px rgba(103, 148, 189, 0.13);
+}
+
+
+/* Horários */
+
+.formulario-agendamento__horarios h2 {
+    margin-bottom: 4px;
+
+    font-size: 1.25rem;
+
+    color: #1f2937;
+}
+
+#mensagem-horarios {
+    margin-bottom: 10px;
+
+    font-size: 0.95rem;
+
+    color: #66727d;
+}
+
+.horarios-disponiveis {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 8px;
+}
+
+.botao-horario {
+    min-width: 68px;
+
+    padding: 8px 12px;
+
+    background-color: #f8fbfd;
+    color: var(--cor-saude);
+
+    border: 1px solid var(--cor-saude);
+    border-radius: 8px;
+
+    font-size: 0.9rem;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: 0.2s ease;
+}
+
+.botao-horario:hover {
+    background-color: var(--cor-saude);
+    color: var(--cor-branco);
+
+    transform: translateY(-1px);
+}
+
+.botao-horario.selecionado {
+    background-color: var(--cor-saude);
+    color: var(--cor-branco);
+
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.10);
+}
+
+
+/* Mensagem */
+
+.mensagem-agendamento {
+    min-height: 20px;
+
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+
+/* Botão confirmar */
+
+.botao-confirmar {
+    width: 100%;
+
+    padding: 11px 18px;
+
+    background-color: var(--cor-saude);
+    color: var(--cor-branco);
+
+    border: none;
+    border-radius: 9px;
+
+    font-size: 1rem;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: 0.2s ease;
+}
+
+.botao-confirmar:hover:not(:disabled) {
+    background-color: var(--cor-prioridade);
+
+    transform: translateY(-1px);
+
+    box-shadow: 0 5px 14px rgba(0, 0, 0, 0.10);
+}
+
+.botao-confirmar:disabled {
+    background-color: #dce3e8;
+    color: #8b949e;
+
+    cursor: not-allowed;
+}
+
+
+/* Calendário Flatpickr */
+
+.flatpickr-calendar {
+    width: 280px !important;
+
+    border: 1px solid #dbe5ec !important;
+    border-radius: 14px !important;
+
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.10) !important;
+
+    font-family: Arial, sans-serif;
+}
+
+.flatpickr-calendar .flatpickr-months {
+    padding: 6px 8px 0;
+}
+
+.flatpickr-calendar .flatpickr-current-month {
+    font-size: 0.95rem;
+}
+
+.flatpickr-calendar .flatpickr-current-month,
+.flatpickr-calendar .flatpickr-current-month input.cur-year {
+    color: var(--cor-saude);
+}
+
+.flatpickr-calendar .flatpickr-weekdays,
+.flatpickr-calendar .flatpickr-days {
+    width: 280px !important;
+}
+
+.flatpickr-calendar span.flatpickr-weekday {
+    font-size: 0.75rem;
+    font-weight: 600;
+
+    color: #66727d;
+}
+
+.flatpickr-calendar .dayContainer {
+    width: 280px !important;
+    min-width: 280px !important;
+    max-width: 280px !important;
+}
+
+.flatpickr-calendar .flatpickr-day {
+    flex-basis: 38px;
+    max-width: 38px;
+
+    height: 34px;
+    line-height: 34px;
+
+    border-radius: 7px;
+
+    font-size: 0.82rem;
+}
+
+.flatpickr-calendar .flatpickr-day:hover {
+    background-color: #eaf3fa;
+    border-color: #eaf3fa;
+}
+
+.flatpickr-calendar .flatpickr-day.selected,
+.flatpickr-calendar .flatpickr-day.selected:hover {
+    background-color: var(--cor-saude) !important;
+    border-color: var(--cor-saude) !important;
+
+    color: var(--cor-branco) !important;
+}
+
+.flatpickr-calendar .flatpickr-day.flatpickr-disabled,
+.flatpickr-calendar .flatpickr-day.prevMonthDay,
+.flatpickr-calendar .flatpickr-day.nextMonthDay {
+    color: #c9d0d6 !important;
+}
+
+
+/* Modal de confirmação */
+
+#modalConfirmacao .modal-dialog {
+    max-width: 760px;
+}
+
+#modalConfirmacao .modal-content {
+    overflow: hidden;
+
+    border: none;
+    border-radius: 18px;
+
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.18);
+}
+
+#modalConfirmacao .modal-header {
+    padding: 24px 28px 14px;
+
+    background-color: #f7fbfd;
+
+    border-bottom: none;
+}
+
+#modalConfirmacao .modal-title {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    font-size: 1.35rem;
+    font-weight: 700;
+
+    color: var(--cor-saude);
+}
+
+#modalConfirmacao .modal-title i {
+    color: #2fa86f;
+}
+
+.modal-agendamento__subtitulo {
+    margin: 6px 0 0;
+
+    font-size: 0.95rem;
+
+    color: #66727d;
+}
+
+#modalConfirmacao .modal-body {
+    padding: 18px 28px 10px;
+}
+
+.modal-agendamento__dados {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+
+    gap: 20px;
+
+    margin-bottom: 18px;
+}
+
+.modal-agendamento__dados span,
+.modal-agendamento__codigo span {
+    display: block;
+
+    margin-bottom: 4px;
+
+    font-size: 0.8rem;
+    font-weight: 600;
+
+    color: #7a8793;
+
+    text-transform: uppercase;
+}
+
+.modal-agendamento__dados strong {
+    font-size: 1rem;
+
+    color: #1f2937;
+}
+
+.modal-agendamento__codigo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 24px;
+
+    padding: 16px 18px;
+
+    background-color: #eef6fb;
+
+    border-radius: 12px;
+}
+
+.modal-agendamento__codigo strong {
+    font-size: 1.45rem;
+
+    color: var(--cor-saude);
+
+    letter-spacing: 1px;
+}
+
+.modal-agendamento__codigo p {
+    max-width: 330px;
+    margin: 0;
+
+    font-size: 0.9rem;
+    line-height: 1.4;
+
+    color: #66727d;
+
+    text-align: right;
+}
+
+#modalConfirmacao .modal-footer {
+    padding: 14px 28px 22px;
+
+    border-top: none;
+}
+
+#modalConfirmacao .modal-footer .btn {
+    min-width: 120px;
+
+    padding: 10px 20px;
+
+    background-color: var(--cor-saude);
+
+    border: none;
+    border-radius: 9px;
+
+    font-weight: 600;
+}
+
+#modalConfirmacao .modal-footer .btn:hover {
+    background-color: var(--cor-prioridade);
+}
+
+
+/* Responsividade */
+
+@media (max-width: 800px) {
+    .agendamento {
+        padding: 16px;
+    }
+
+    .agendamento__formulario {
+        padding: 22px;
+    }
+
+    .agendamento__formulario h1 {
+        font-size: 1.7rem;
+    }
+}
+
+@media (max-width: 600px) {
+    #modalConfirmacao .modal-dialog {
+        margin: 16px;
+    }
+
+    .modal-agendamento__dados {
+        grid-template-columns: 1fr;
+
+        gap: 12px;
+    }
+
+    .modal-agendamento__codigo {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .modal-agendamento__codigo p {
+        text-align: left;
+    }
+}
