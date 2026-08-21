@@ -8,6 +8,7 @@ class FeriadoController extends Controller
 {
     public function index(ServicoFeriado $servicoFeriado)
     {
+         // Busca somente as datas dos feriados para enviar ao calendário
         $feriados = $servicoFeriado->buscarDatasFeriados();
 
         $dados = [

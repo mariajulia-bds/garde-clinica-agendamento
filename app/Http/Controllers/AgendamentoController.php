@@ -28,11 +28,11 @@ class AgendamentoController extends Controller
             'appointment_time' => ['required', 'date_format:H:i'],
         ]);
 
-        // Salva o telefone somente com números.
+        // Mantém o telefone somente com números.
         $telefone = preg_replace('/\D/', '', $request->phone);
         $nome = trim($request->patient_name);
 
-        // A mesma pessoa não pode manter duas consultas ativas.
+        // Verifica se a pessoa já possui uma consulta ativa.
         $agendamentoExistente = Appointment::where('patient_name', $nome)
             ->where('phone', $telefone)
             ->where('status', 'scheduled')
@@ -40,12 +40,16 @@ class AgendamentoController extends Controller
 
         if ($agendamentoExistente) {
             return response()->json([
-                'mensagem' => 'Já existe uma consulta agendada para estes dados.',
-                'codigo' => 'AGENDAMENTO_EXISTENTE'
+                'mensagem' => 'Você já possui uma consulta agendada.',
+                'codigo' => 'AGENDAMENTO_EXISTENTE',
+                'agendamento' => $agendamentoExistente
             ], 409);
         }
 
-        $data = Carbon::createFromFormat('Y-m-d', $request->appointment_date);
+        $data = Carbon::createFromFormat(
+            'Y-m-d',
+            $request->appointment_date
+        );
 
         if ($data->isBefore(Carbon::today())) {
             return response()->json([
@@ -53,6 +57,7 @@ class AgendamentoController extends Controller
             ], 422);
         }
 
+        // Os agendamentos ficam disponíveis somente até o final de 2026.
         $dataLimite = Carbon::create(2026, 12, 31);
 
         if ($data->isAfter($dataLimite)) {
@@ -85,8 +90,28 @@ class AgendamentoController extends Controller
             ], 422);
         }
 
-        $horarioOcupado = Appointment::where('appointment_date', $request->appointment_date)
-            ->where('appointment_time', $request->appointment_time)
+        // Para agendamentos no mesmo dia, bloqueia horários que já passaram.
+        if ($data->isToday()) {
+            $horarioAgendamento = Carbon::createFromFormat(
+                'Y-m-d H:i',
+                $request->appointment_date . ' ' . $request->appointment_time
+            );
+
+            if ($horarioAgendamento->isPast()) {
+                return response()->json([
+                    'mensagem' => 'Não é possível agendar em um horário que já passou.'
+                ], 422);
+            }
+        }
+
+        $horarioOcupado = Appointment::where(
+            'appointment_date',
+            $request->appointment_date
+        )
+            ->where(
+                'appointment_time',
+                $request->appointment_time
+            )
             ->where('status', 'scheduled')
             ->exists();
 
@@ -114,17 +139,17 @@ class AgendamentoController extends Controller
 
     public function show(string $codigo, string $phone)
     {
-
+        // Remove a máscara antes de comparar com o telefone salvo.
         $telefone = preg_replace('/\D/', '', $phone);
 
-        // O código e o telefone precisam pertencer ao mesmo agendamento.
+        // Código e telefone precisam pertencer à mesma consulta.
         $agendamento = Appointment::where('codigo_agendamento', $codigo)
             ->where('phone', $telefone)
             ->first();
 
         if (!$agendamento) {
             return response()->json([
-                'mensagem' => 'Códigoss ou telefone inválido.'
+                'mensagem' => 'Código ou telefone inválido.'
             ], 404);
         }
 
@@ -133,42 +158,20 @@ class AgendamentoController extends Controller
         ]);
     }
 
-    public function find(Request $request)
-    {
-        $request->validate([
-            'patient_name' => ['required', 'string', 'max:100'],
-            'phone' => ['required', 'string', 'max:20'],
-        ]);
-        
-        $telefone = preg_replace('/\D/', '', $request->phone);
-        $nome = trim($request->patient_name);
-
-        // Usado quando a pessoa tenta criar outro agendamento com os mesmos dados.
-        $agendamento = Appointment::where('patient_name', $nome)
-            // ->where('phone', $telefone)
-            ->where('status', 'scheduled')
-            ->first();
-
-        if (!$agendamento) {
-            return response()->json([
-                'mensagem' => 'Os dados informados não correspondem a uma consulta agendada.'
-            ], 404);
-        }
-
-        return response()->json([
-            'mensagem' => 'Consulta localizada com sucesso.',
-            'agendamento' => $agendamento
-        ]);
-    }
-
-    public function update(Request $request, string $codigo, ServicoFeriado $servicoFeriado)
-    {
+    public function update(
+        Request $request,
+        string $codigo,
+        ServicoFeriado $servicoFeriado
+    ) {
         $request->validate([
             'appointment_date' => ['required', 'date_format:Y-m-d'],
             'appointment_time' => ['required', 'date_format:H:i'],
         ]);
 
-        $agendamento = Appointment::where('codigo_agendamento', $codigo)->first();
+        $agendamento = Appointment::where(
+            'codigo_agendamento',
+            $codigo
+        )->first();
 
         if (!$agendamento) {
             return response()->json([
@@ -182,7 +185,10 @@ class AgendamentoController extends Controller
             ], 422);
         }
 
-        $data = Carbon::createFromFormat('Y-m-d', $request->appointment_date);
+        $data = Carbon::createFromFormat(
+            'Y-m-d',
+            $request->appointment_date
+        );
 
         if ($data->isBefore(Carbon::today())) {
             return response()->json([
@@ -222,9 +228,29 @@ class AgendamentoController extends Controller
             ], 422);
         }
 
+        // Para reagendamentos no mesmo dia, bloqueia horários que já passaram.
+        if ($data->isToday()) {
+            $horarioAgendamento = Carbon::createFromFormat(
+                'Y-m-d H:i',
+                $request->appointment_date . ' ' . $request->appointment_time
+            );
+
+            if ($horarioAgendamento->isPast()) {
+                return response()->json([
+                    'mensagem' => 'Não é possível reagendar para um horário que já passou.'
+                ], 422);
+            }
+        }
+
         // Ignora a própria consulta na verificação do novo horário.
-        $horarioOcupado = Appointment::where('appointment_date', $request->appointment_date)
-            ->where('appointment_time', $request->appointment_time)
+        $horarioOcupado = Appointment::where(
+            'appointment_date',
+            $request->appointment_date
+        )
+            ->where(
+                'appointment_time',
+                $request->appointment_time
+            )
             ->where('status', 'scheduled')
             ->where('id', '!=', $agendamento->id)
             ->exists();
@@ -248,7 +274,10 @@ class AgendamentoController extends Controller
 
     public function destroy(string $codigo)
     {
-        $agendamento = Appointment::where('codigo_agendamento', $codigo)->first();
+        $agendamento = Appointment::where(
+            'codigo_agendamento',
+            $codigo
+        )->first();
 
         if (!$agendamento) {
             return response()->json([

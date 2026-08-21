@@ -6,6 +6,7 @@ use Illuminate\Support\Facades\Http;
 
 class ServicoFeriado
 {
+    // Busca os feriados
     public function buscarFeriados(): array
     {
         $response = Http::get(
@@ -16,6 +17,7 @@ class ServicoFeriado
     }
 
 
+    // Retorna somente as datas dos feriados.
     public function buscarDatasFeriados(): array
     {
         $feriados = $this->buscarFeriados();
@@ -30,6 +32,7 @@ class ServicoFeriado
     }
 
 
+    // Verifica se a data informada é um feriado.
     public function ehFeriado(string $data): bool
     {
         $feriados = $this->buscarFeriados();

@@ -60,6 +60,50 @@ function aplicarMascaraTelefone(campo) {
 aplicarMascaraTelefone(campoTelefone);
 
 
+// Exibe os dados da consulta
+function exibirConsulta(agendamento) {
+    consultaPaciente.textContent = agendamento.patient_name;
+    consultaData.textContent = formatarData(agendamento.appointment_date);
+    consultaHorario.textContent = agendamento.appointment_time;
+    consultaCodigo.textContent = agendamento.codigo_agendamento;
+
+    if (agendamento.status === 'scheduled') {
+        statusConsulta.textContent = 'Agendada';
+        statusConsulta.className = 'status-agendada';
+
+        botaoReagendar.hidden = false;
+        botaoCancelar.hidden = false;
+    } else {
+        statusConsulta.textContent = 'Cancelada';
+        statusConsulta.className = 'status-cancelada';
+
+        botaoReagendar.hidden = true;
+        botaoCancelar.hidden = true;
+    }
+
+    formularioConsulta.hidden = true;
+    textoConsulta.hidden = true;
+    mensagemConsulta.hidden = true;
+    dadosConsulta.hidden = false;
+}
+
+
+// Abre direto a consulta quando vem da tela de agendamento
+const agendamentoSalvo = sessionStorage.getItem('consulta_agendamento');
+
+if (agendamentoSalvo) {
+    const agendamento = JSON.parse(agendamentoSalvo);
+
+    sessionStorage.removeItem('consulta_agendamento');
+
+    exibirConsulta(agendamento);
+
+    mensagemConsulta.hidden = false;
+    mensagemConsulta.textContent =
+        'Você já possui uma consulta agendada. Confira os dados abaixo.';
+}
+
+
 // Busca a consulta pelo código e telefone
 formularioConsulta.addEventListener('submit', async function (evento) {
     evento.preventDefault();
@@ -91,44 +135,23 @@ formularioConsulta.addEventListener('submit', async function (evento) {
         return;
     }
 
-    const agendamento = dados.agendamento;
-
-    consultaPaciente.textContent = agendamento.patient_name;
-    consultaData.textContent = formatarData(agendamento.appointment_date);
-    consultaHorario.textContent = agendamento.appointment_time;
-    consultaCodigo.textContent = agendamento.codigo_agendamento;
-
-    if (agendamento.status === 'scheduled') {
-        statusConsulta.textContent = 'Agendada';
-        statusConsulta.className = 'status-agendada';
-
-        botaoReagendar.hidden = false;
-        botaoCancelar.hidden = false;
-    } else {
-        statusConsulta.textContent = 'Cancelada';
-        statusConsulta.className = 'status-cancelada';
-
-        botaoReagendar.hidden = true;
-        botaoCancelar.hidden = true;
-    }
-
-    formularioConsulta.hidden = true;
-    textoConsulta.hidden = true;
-    mensagemConsulta.hidden = true;
-    dadosConsulta.hidden = false;
+    exibirConsulta(dados.agendamento);
 });
 
 
+// Abre o modal de cancelamento
 botaoCancelar.addEventListener('click', function () {
     modalCancelar.show();
 });
 
 
+// Cancela a consulta
 botaoConfirmarCancelamento.addEventListener('click', async function () {
     const codigo = consultaCodigo.textContent;
 
     const resposta = await fetch(`/api/appointments/${codigo}`, {
         method: 'DELETE',
+
         headers: {
             'Accept': 'application/json'
         }
@@ -160,6 +183,7 @@ botaoConfirmarCancelamento.addEventListener('click', async function () {
 });
 
 
+// Abre o modal de reagendamento
 botaoReagendar.addEventListener('click', function () {
     novaData.value = '';
     novoHorario.value = '';
@@ -174,6 +198,7 @@ botaoReagendar.addEventListener('click', function () {
 });
 
 
+// Configura o calendário do reagendamento
 async function configurarCalendarioReagendamento() {
     const respostaFeriados = await fetch('/api/holidays');
     const respostaDatas = await fetch('/api/unavailable-dates');
@@ -207,6 +232,7 @@ async function configurarCalendarioReagendamento() {
 configurarCalendarioReagendamento();
 
 
+// Busca os horários da nova data
 novaData.addEventListener('change', async function () {
     const dataSelecionada = novaData.value;
 
@@ -240,9 +266,11 @@ novaData.addEventListener('change', async function () {
         botaoHorario.classList.add('botao-horario');
 
         botaoHorario.addEventListener('click', function () {
-            document.querySelectorAll('#horarios-reagendamento .botao-horario').forEach(function (botao) {
-                botao.classList.remove('selecionado');
-            });
+            document
+                .querySelectorAll('#horarios-reagendamento .botao-horario')
+                .forEach(function (botao) {
+                    botao.classList.remove('selecionado');
+                });
 
             botaoHorario.classList.add('selecionado');
 
@@ -255,6 +283,7 @@ novaData.addEventListener('change', async function () {
 });
 
 
+// Confirma o reagendamento
 botaoConfirmarReagendamento.addEventListener('click', async function () {
     const codigo = consultaCodigo.textContent;
     const data = novaData.value;
@@ -287,8 +316,11 @@ botaoConfirmarReagendamento.addEventListener('click', async function () {
         return;
     }
 
-    consultaData.textContent = formatarData(dados.agendamento.appointment_date);
-    consultaHorario.textContent = dados.agendamento.appointment_time;
+    consultaData.textContent =
+        formatarData(dados.agendamento.appointment_date);
+
+    consultaHorario.textContent =
+        dados.agendamento.appointment_time;
 
     modalReagendar.hide();
 
@@ -301,6 +333,7 @@ botaoConfirmarReagendamento.addEventListener('click', async function () {
 });
 
 
+// Converte a data para o formato brasileiro
 function formatarData(data) {
     const partes = data.split('-');
 

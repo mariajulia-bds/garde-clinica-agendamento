@@ -21,14 +21,6 @@ const modalData = document.getElementById('modal-data');
 const modalHorario = document.getElementById('modal-horario');
 const modalCodigo = document.getElementById('modal-codigo');
 
-const elementoModalAgendamentoExistente = document.getElementById('modalAgendamentoExistente');
-const modalAgendamentoExistente = new Modal(elementoModalAgendamentoExistente);
-
-const confirmarNome = document.getElementById('confirmar-nome');
-const confirmarTelefone = document.getElementById('confirmar-telefone');
-const botaoVerConsulta = document.getElementById('botao-ver-consulta');
-const mensagemAgendamentoExistente = document.getElementById('mensagem-agendamento-existente');
-
 
 // Aplica a máscara no telefone
 function aplicarMascaraTelefone(campo) {
@@ -52,7 +44,6 @@ function aplicarMascaraTelefone(campo) {
 }
 
 aplicarMascaraTelefone(campoTelefone);
-aplicarMascaraTelefone(confirmarTelefone);
 
 
 // Configura o calendário com feriados e datas sem horários disponíveis
@@ -155,7 +146,9 @@ formulario.addEventListener('submit', async function (evento) {
     const horario = horarioSelecionado.value;
 
     if (!horario) {
-        mensagemAgendamento.textContent = 'Selecione um horário antes de confirmar.';
+        mensagemAgendamento.textContent =
+            'Selecione um horário antes de confirmar.';
+
         mensagemAgendamento.style.display = 'block';
         mensagemAgendamento.style.color = 'red';
 
@@ -181,15 +174,17 @@ formulario.addEventListener('submit', async function (evento) {
     const dados = await resposta.json();
 
     if (!resposta.ok) {
-        if (dados.codigo === 'AGENDAMENTO_EXISTENTE') {
-            mensagemAgendamento.textContent = '';
-            mensagemAgendamento.style.display = 'none';
 
-            confirmarNome.value = '';
-            confirmarTelefone.value = '';
-            mensagemAgendamentoExistente.textContent = '';
+        // Se já existe consulta, abre direto os dados no gerenciamento.
+        if (dados.codigo === 'AGENDAMENTO_EXISTENTE' && dados.agendamento) {
+            sessionStorage.removeItem('consulta_agendamento');
 
-            modalAgendamentoExistente.show();
+            sessionStorage.setItem(
+                'consulta_agendamento',
+                JSON.stringify(dados.agendamento)
+            );
+
+            window.location.href = '/gardeclinica/consulta';
             return;
         }
 
@@ -202,7 +197,7 @@ formulario.addEventListener('submit', async function (evento) {
         return;
     }
 
-    // Preenche os dados da consulta confirmada
+    // Preenche os dados da consulta confirmada.
     modalPaciente.textContent = dados.agendamento.patient_name;
     modalData.textContent = formatarData(dados.agendamento.appointment_date);
     modalHorario.textContent = dados.agendamento.appointment_time;
@@ -220,47 +215,6 @@ formulario.addEventListener('submit', async function (evento) {
 
     horarioSelecionado.value = '';
     botaoConfirmar.disabled = true;
-});
-
-
-// Localiza a consulta existente pelos dados confirmados
-botaoVerConsulta.addEventListener('click', async function () {
-    const nome = confirmarNome.value.trim();
-    const telefone = confirmarTelefone.value.trim();
-
-    mensagemAgendamentoExistente.textContent = '';
-
-    if (!nome || !telefone) {
-        mensagemAgendamentoExistente.textContent = 'Informe seu nome completo e telefone.';
-        return;
-    }
-
-    const resposta = await fetch('/api/appointments/find', {
-        method: 'POST',
-
-        headers: {
-            'Content-Type': 'application/json',
-            'Accept': 'application/json'
-        },
-
-        body: JSON.stringify({
-            patient_name: nome,
-            phone: telefone
-        })
-    });
-
-    const dados = await resposta.json();
-
-    if (!resposta.ok) {
-        mensagemAgendamentoExistente.textContent =
-            dados.mensagem ?? 'Não foi possível localizar sua consulta.';
-
-        return;
-    }
-
-    const codigo = dados.agendamento.codigo_agendamento;
-
-    window.location.href = `/gardeclinica/consulta?codigo=${encodeURIComponent(codigo)}`;
 });
 
 
